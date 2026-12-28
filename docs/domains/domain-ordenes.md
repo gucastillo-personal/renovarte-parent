@@ -1,15 +1,14 @@
 ---
 type: domain
 domain: ordenes
-status: planned
+status: production
 ---
 
 # Dominio: órdenes
 
 El pedido que arma el visitante, ya sea con el carrito del catálogo o con
 un combo de Colibrí. Al confirmarlo, el pedido llega a RenovArte para
-coordinarlo por fuera del sitio. Diseñado en la spec 0017, **todavía no
-implementado**.
+coordinarlo por fuera del sitio. Implementado en la spec 0017 y en producción.
 
 ## Reglas que lo definen
 

@@ -1,18 +1,18 @@
 ---
 type: contract
 contract: orders-http
-status: planned
+status: production
 domains: ["[[domain-ordenes]]"]
 ---
 
 # Contrato: HTTP de órdenes
 
 Productor y consumidor: entrada `contracts.orders-http` de
-[`manifest.yaml`](../../manifest.yaml). **Planeado**: todavía no existe un
-productor (spec 0017, Fase 4).
+[`manifest.yaml`](../../manifest.yaml). En producción: lo produce
+`renovarte-ordenes` (spec 0017).
 
 **Schema (única fuente):** `specs/0017-carrito-orden-compra/rfc-servicio-ordenes.md`
-§3, en la rama `feature/carrito-orden-compra` (todavía no está en `main`).
+§3.
 
 ## Qué hay que saber antes de tocarlo
 

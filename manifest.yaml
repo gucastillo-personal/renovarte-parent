@@ -113,7 +113,7 @@ repositories:
 
   renovarte-ordenes:
     path: renovarte-ordenes       # submódulo desde 2026-10-07 (spec 0017, Fase 4)
-    status: planned
+    status: production
     type: api-service
     responsibility: >-
       Crea y valida órdenes de compra, anti-abuso, y las entrega por mail y
@@ -132,7 +132,7 @@ contracts:
     consumers:
       renovarte-catalogo: PR automático (pipeline publish)
       renovarte-colibri-rag: sync programado (GitHub Action)
-      renovarte-ordenes: fetch en runtime con caché (planned)
+      renovarte-ordenes: fetch en runtime con caché
     schema: renovarte-pipeline/docs/rfc/0001-arquitectura-pipeline.md#2.4
 
   chat-envelope:
