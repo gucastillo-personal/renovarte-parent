@@ -353,7 +353,7 @@ referencian); B21–B24 son nuevas, de esta revisión.
     `canal_fallido`), la revisión de headers SPF/DKIM/DMARC y la prueba con
     `@everyone` en el nombre. La ruta de `canal_fallido` tiene tests
     automáticos y el filtro de la alarma se verificó en I16.
-- [ ] **B20 — Coordinación cross-repo:**
+- [x] **B20 — Coordinación cross-repo:**
   - Pasar a `frontend-agent` la URL real y la versión final de `wire.ts`
     (1..100 líneas; `token_vencido` para < 3 s; `contacto.nombre`).
   - Pasar a `devops-agent` los valores reales de `ALLOWED_ORIGINS` y
@@ -500,7 +500,7 @@ Reglas:
 
 #### Cliente de órdenes, formulario y envío
 
-- [ ] **F10 — `src/lib/orders/client.ts`.**
+- [x] **F10 — `src/lib/orders/client.ts`.**
   - `fetchEstado` / `crearOrden` con los puertos `fetch`, `now`,
     `schedule` y `cancel` (defaults como **wrappers flecha**) y timeout de
     15 s.
@@ -517,7 +517,7 @@ Reglas:
       `canal`) (AC-17); un payload de 100 líneas se arma bien;
     - regresión: los timers default invocados sin `this` no lanzan.
   - ✔ Test en verde.
-- [ ] **F11 — `src/lib/orders/checkout.ts`.**
+- [x] **F11 — `src/lib/orders/checkout.ts`.**
   - Reducer del envío, huella del payload (suma el **nombre normalizado**
     además del teléfono), `idempotency_key` (reusa con la misma huella,
     nueva ante cualquier cambio —incluido el de nombre o teléfono— o después
@@ -540,7 +540,7 @@ Reglas:
     `errores: []`); tras un `invalida` general, el siguiente envío (aun sin
     cambios) usa una key nueva.
   - ✔ Test en verde.
-- [ ] **F12 — `validate-contact.ts` + `contact-draft.ts` + `OrderForm` +
+- [x] **F12 — `validate-contact.ts` + `contact-draft.ts` + `OrderForm` +
   `FormErrorSummary`** (copy del error general
   según `ux.md`, enmienda 2026-10-08, Q-F2(a)).
   - Reglas y copy textual de ux.md "Formulario" y "Validación" (ADR-0020:
@@ -591,7 +591,7 @@ Reglas:
     - tipear nombre y teléfono, recargar → los campos vuelven; `localStorage`
       sin ellos (AC-28).
   - ✔ Tests en verde.
-- [ ] **F13 — Envío, falla y tope al enviar.**
+- [x] **F13 — Envío, falla y tope al enviar.**
   - `playwright.config.ts`: `NEXT_PUBLIC_ORDERS_API_URL=https://ordenes.test`.
   - Helper e2e `page.route()` con headers CORS; verificar el preflight
     en la versión instalada y documentarlo en el archivo, como el caveat
@@ -622,7 +622,7 @@ Reglas:
     - AC-28: "Copiar detalle del pedido" no contiene el nombre ni el teléfono
       canarios.
   - ✔ Tests en verde.
-- [ ] **F14 — Rechazo por catálogo + `GET /v1/estado` al montar**
+- [x] **F14 — Rechazo por catálogo + `GET /v1/estado` al montar**
   (bajada de la variante "tope al
   entrar" según `ux.md`, enmienda 2026-10-08, Q-F2(b)).
   - 409 → `applyRechazoCatalogo`, aviso enfocado, formulario intacto y
@@ -636,7 +636,7 @@ Reglas:
     al entrar → formulario visible; al enviar, renovación de token con
     `no_disponible` → falla genérica.
   - ✔ Tests en verde.
-- [ ] **F15 — Confirmación.**
+- [x] **F15 — Confirmación.**
   - `OrderConfirmation`: número, "Copiar número", "Qué sigue" con el
     **nombre y apellido** y el teléfono dados ("RenovArte va a contactar a
     {nombre} al {teléfono}…"; el nombre como texto plano y `break-words`),
@@ -673,7 +673,7 @@ Reglas:
 
 #### Chat
 
-- [ ] **F16 — Reducer y provider del chat.**
+- [x] **F16 — Reducer y provider del chat.**
   - Acción `COMBO_ADDED` y estado `combosAgregados` en
     `src/lib/chat/reducer.ts`.
   - `closeChat({ restoreFocus })`, con default sin cambio de
@@ -682,7 +682,7 @@ Reglas:
   - `tests/unit/chat-reducer.test.ts` ampliado (AC-7: no toca `isOpen`
     ni `messages`).
   - ✔ Test en verde; `chat.spec.ts` sigue verde.
-- [ ] **F17 — `ChatComboAddToCart` en `ChatComboCard`** (el caso "combo
+- [x] **F17 — `ChatComboAddToCart` en `ChatComboCard`** (el caso "combo
   con una línea ya en 10" usa el copy de `ux.md`, enmienda 2026-10-08,
   Q-F2(c)).
   - Botón "Agregar combo al carrito" → "Agregar otra vez" (mismo nodo),
@@ -700,7 +700,7 @@ Reglas:
 
 #### Cierre
 
-- [ ] **F18 — Robustez transversal (e2e).**
+- [x] **F18 — Robustez transversal (e2e).**
   - AC-21: con `https://ordenes.test/**` abortado, la grilla, el filtro,
     la búsqueda, la ficha y el chat funcionan.
   - Sin JS (`javaScriptEnabled: false`): el link del header navega y se
@@ -711,14 +711,14 @@ Reglas:
     `/discord(?:app)?\.com\/api\/webhooks/i` a `FORBIDDEN`; `pnpm
     check:leak` sigue en verde (el catálogo nunca referencia Discord).
   - ✔ Tests en verde; `check:leak` en verde con el patrón nuevo.
-- [ ] **F19 — Docs.**
+- [x] **F19 — Docs.**
   - `README.md`: sección "Carrito y órdenes (spec 0017)", con la env var,
     el comportamiento sin ella y el desarrollo contra el harness de B18.
   - `.env.local.example`: `NEXT_PUBLIC_ORDERS_API_URL`.
   - Nota de referencia de la 0017 en `specs/constitution.md` §II.4 (no
     es una enmienda).
   - ✔ Revisión humana del texto.
-- [ ] **F20 — Gate y smoke real** (depende de **B18**, **B20** y de
+- [x] **F20 — Gate y smoke real** (depende de **B18**, **B20** y de
   `## Infra`).
   - `pnpm gate` completo en verde.
   - Revisión manual a 390px y a escritorio contra `ux.md` y el mockup.
@@ -731,6 +731,13 @@ Reglas:
     CTO/CEO; el frontend solo muestra el número recibido).
   - ✔ Salida real del gate adjunta en el reporte; smoke confirmado por
     el CTO/CEO.
+  - **Resultado (2026-11-24):** PR #17 de `renovarte-catalogo` mergeado y
+    en producción. Primera orden real (RA-17495): mail OK y Discord caído
+    por webhook borrado (`http_404`); se recargó el webhook (SSM v7,
+    `config_revision` 6) y el CTO/CEO reportó que una nueva orden llegó a
+    ambos canales. La coincidencia del número en pantalla/mail/Discord
+    (AC-13/AC-23) queda como reportada por el CTO/CEO, no verificada en
+    logs.
 
 ## Infra
 
