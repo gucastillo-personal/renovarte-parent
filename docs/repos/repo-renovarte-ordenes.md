@@ -1,7 +1,7 @@
 ---
 type: repo
 repo: renovarte-ordenes
-status: planned
+status: production
 domains: ["[[domain-ordenes]]"]
 ---
 
@@ -9,7 +9,7 @@ domains: ["[[domain-ordenes]]"]
 
 Rol, stack, contratos y proveedores: entrada
 `repositories.renovarte-ordenes` de [`manifest.yaml`](../../manifest.yaml).
-**Todavía no existe.** Se crea en la Fase 4 de la spec 0017.
+En producción desde la spec 0017 (AWS Lambda + Terraform con estado local, deploy manual).
 
 ## Por qué existe
 
@@ -28,8 +28,8 @@ recibió.
 
 ## Documentos
 
-La spec y el diseño están en la rama `feature/carrito-orden-compra`, en
-`specs/0017-carrito-orden-compra/`. Todavía no están en `main`:
+La spec y el diseño están en `specs/0017-carrito-orden-compra/`. El
+runbook operativo está en `docs/runbook.md` del propio repo:
 
 - `spec.md`: alcance, AC y decisiones de producto (Ley 25.326, retención).
 - `rfc-servicio-ordenes.md`: contrato HTTP, validación, doble canal,

@@ -2,9 +2,9 @@
 id: "0017"
 title: Carrito y orden de compra (catálogo + combos de Colibrí → mail y Discord de RenovArte)
 type: spec
-status: implementing
+status: done-with-debt
 created: 2026-09-30
-closed:
+closed: 2026-12-28
 repos: ["[[repo-renovarte-catalogo]]", "[[repo-renovarte-ordenes]]"]
 domains: ["[[domain-ordenes]]", "[[domain-catalogo]]", "[[domain-colibri]]"]
 contracts: ["[[contract-orders-http]]", "[[contract-products-json]]"]
@@ -17,8 +17,21 @@ decisions: ["[[ADR-0002-catalogo-ssg-sin-backend]]", "[[ADR-0005-tope-costo-usd2
 **Status:** Diseño aprobado (Fase 3, 2026-10-01), **enmendado el 2026-10-05**
 (recorte de datos personales) y **2026-10-05b** (el formulario pide nombre
 y apellido más teléfono, ADR-0020; ver las precisiones de esas fechas) —
-implementación del frontend recién iniciada (F1). *(Equivale a
-`status: implementing` del frontmatter.)*
+**cerrada con deuda el 2026-12-28** (ver el cierre más abajo). *(Equivale a
+`status: done-with-debt` del frontmatter.)*
+> **Cierre (2026-12-28):** implementada y en producción (PR #17 de
+> `renovarte-catalogo` y `renovarte-ordenes`). El `tester-agent` verificó
+> de forma automatizada los AC-1 a AC-28 (gates en verde en ambos repos,
+> `terraform validate` válido, sin fallas) y dio **GO condicional**.
+> Deuda aceptada por el CTO/CEO: (1) AC-13/AC-23, que el número coincida en
+> pantalla, mail y Discord, queda como reportado por el CTO/CEO y no
+> verificado en logs; (2) entregabilidad del mail (SPF/DKIM/DMARC) sin
+> verificar, riesgo aceptado en B19; (3) B24 (checklist del canal privado
+> de Discord, AC-30) sin firmar; (4) sin prueba de punta a punta de
+> front → Lambda más allá del smoke manual; (5) tope real de USD 20, TTL de
+> 90 días y rate limit con tráfico real sin probar en AWS; (6) Ley 25.326
+> (deuda del MVP, ADR-0020).
+
 **PRD:** RF-15, RF-16, RF-17, RF-18, RF-19, RNF-10, RNF-11, RNF-12, RNF-13, RNF-14
 (enmienda 2026-09-30, precisiones 2026-09-30b, 2026-09-30c, 2026-09-30d,
 2026-09-30e, 2026-09-30f, 2026-10-05 y 2026-10-05b a
